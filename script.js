@@ -11,9 +11,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Email Button Handler
     function openEmail() {
-        // Open Gmail compose window directly
-        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
-        window.open(gmailUrl, '_blank');
+        // Check if mobile device
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        if (isMobile) {
+            // On mobile, use standard mailto which opens the default mail app (usually Gmail on Android)
+            window.location.href = `mailto:${emailAddress}`;
+        } else {
+            // On desktop, force open Gmail compose window
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
+            window.open(gmailUrl, '_blank');
+        }
     }
 
     if (emailBtn) {
