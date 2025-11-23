@@ -11,7 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Email Button Handler
     function openEmail() {
-        window.location.href = `mailto:${emailAddress}`;
+        // Open Gmail compose window directly
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
+        window.open(gmailUrl, '_blank');
     }
 
     if (emailBtn) {
